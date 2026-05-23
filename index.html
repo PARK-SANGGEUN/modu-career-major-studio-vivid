@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>모두의 직업-학과 커리큘럼 상담 스튜디오 VIVID</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ticker" aria-label="전광판 안내">
+    <div class="ticker-track">CAREER · MAJOR · CURRICULUM NAVIGATOR&nbsp;&nbsp;|&nbsp;&nbsp;직업명만 보고 판단하지 말고, 배우는 내용 · 고교 과목 · 대학 전공 · 진로까지 한 번에 연결하세요.&nbsp;&nbsp;|&nbsp;&nbsp;상담 → 비교 → 메모 → 학생 리포트 출력</div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand"><span class="dot"></span><strong>교사용 진로·학과 상담 파일</strong></div>
+    <div class="top-actions">
+      <button id="toneBtn" class="ghost">화면 톤 전환</button>
+      <button id="printBtn" class="dark">학생 리포트 출력</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero compact-hero">
+      <div class="hero-copy">
+        <p class="eyebrow">CAREER · MAJOR · CURRICULUM STUDIO</p>
+        <h1><span>모두의</span> 직업-학과<br/>커리큘럼 상담 스튜디오</h1>
+        <p class="lead">학생의 흥미·생기부 키워드·고교 선택과목·대학 전공가이드북식 커리큘럼을 연결해 상담합니다.</p>
+        <p class="copyright">Copyright@All Teachers</p>
+      </div>
+      <div class="hero-grid">
+        <div class="mini-card flow"><b>상담 흐름</b><span>키워드 입력 → 카드 확인 → 팝업 상담 → 비교·리포트</span></div>
+        <div class="mini-card"><b id="jobCount">0</b><span>직업 프로필</span></div>
+        <div class="mini-card"><b>2015 / 2022</b><span>고교 과목 분리</span></div>
+        <div class="mini-card accent"><b>VIVID</b><span>직업별 도구·복장 그림</span></div>
+      </div>
+    </section>
+
+    <section class="search-panel">
+      <input id="q" type="search" placeholder="직업명·학과명·과목명·키워드 검색 예: 건축, 심리, 생명과학, 데이터" />
+      <select id="cat"></select>
+      <select id="sort">
+        <option value="recommend">추천순</option>
+        <option value="name">가나다순</option>
+        <option value="major">학과 많은 순</option>
+      </select>
+      <button id="resetBtn">초기화</button>
+    </section>
+
+    <section id="chips" class="chips"></section>
+
+    <div class="layout">
+      <section class="results-area">
+        <div class="section-head">
+          <div><h2>탐색 결과 <span id="resultCount">0</span>개</h2><p>카드를 누르면 직업별 그림과 상세 커리큘럼 팝업이 열립니다.</p></div>
+          <div class="view-toggle"><button id="gridBtn" class="on">카드형</button><button id="listBtn">리스트형</button></div>
+        </div>
+        <div id="cards" class="cards"></div>
+      </section>
+
+      <aside class="side">
+        <section class="panel compare-panel">
+          <h3>선택 비교</h3>
+          <p>최대 4개 직업을 담아 학생 상담 시 나란히 비교합니다.</p>
+          <div id="compareBox" class="compare-box"></div>
+          <button id="clearCompare" class="wide">비교 비우기</button>
+        </section>
+
+        <section class="panel memo-panel">
+          <h3>전문 상담 메모</h3>
+          <div class="memo-row"><input id="student" placeholder="학생명"/><input id="teacher" placeholder="상담교사"/></div>
+          <textarea id="memo" placeholder="학생 흥미, 교과 강점, 생기부 키워드, 추천 학과, 다음 상담 과제를 기록하세요."></textarea>
+          <div class="memo-actions"><button id="saveMemo" class="dark">저장</button><button id="loadMemo">불러오기</button><button id="exportMemo">메모 내보내기</button></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-card">
+      <button id="closeModal" class="close">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <section id="printReport" class="print-report"></section>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
